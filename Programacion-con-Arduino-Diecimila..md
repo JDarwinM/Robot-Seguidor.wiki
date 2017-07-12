@@ -2,7 +2,9 @@
 
 #define M2B 16 //Motor 2B #define PIN_PWM 11 //Modulacion por ancho de pulso – Emular salida analogica con salida digital 
 
-#define VEL 100 //Velocidad #define S1 0 //IZQ #define S2 1 //DER #define UMBRAL 200 //Umbral de los sensores unsigned long timeserial; void setup (){ Serial.begin(9600); timeserial = millis(); pinMode(M1A, OUTPUT); pinMode(M1B, OUTPUT); pinMode(M2A, OUTPUT); pinMode(M2B, OUTPUT); STOP(10000); analogWrite(PIN_PWM, VEL); } void loop()
+#define VEL 100 //Velocidad #define S1 0 //IZQ #define S2 1 //DER 
+
+#define UMBRAL 200 //Umbral de los sensores unsigned long timeserial; void setup (){ Serial.begin(9600); timeserial = millis(); pinMode(M1A, OUTPUT); pinMode(M1B, OUTPUT); pinMode(M2A, OUTPUT); pinMode(M2B, OUTPUT); STOP(10000); analogWrite(PIN_PWM, VEL); } void loop()
 
 {
 
@@ -20,11 +22,15 @@ IZQ(0);
 
 else
 
-ADE(0); if(millis() – timeserial > 500){ timeserial = millis(); Serial.print(“Sensor1: “); //Serial.print(SDER); Serial.print(analogRead(S1)); Serial.print(” Sensor2: “); //Serial.println(SIZQ); Serial.println(analogRead(S2)); }
+ADE(0); if(millis() – timeserial > 500){ timeserial = millis(); Serial.print(“Sensor1: “); //Serial.print(SDER); 
+
+Serial.print(analogRead(S1)); Serial.print(” Sensor2: “); //Serial.println(SIZQ); Serial.println(analogRead(S2)); }
 
 } void ATR(uint16_t time){ digitalWrite(M1A, HIGH);
 
-digitalWrite(M1B, LOW); digitalWrite(M2A, HIGH); digitalWrite(M2B, LOW); delay(time); } void ADE(uint16_t time){ digitalWrite(M1A, LOW); digitalWrite(M1B, HIGH); digitalWrite(M2A, LOW); digitalWrite(M2B, HIGH);
+digitalWrite(M1B, LOW); digitalWrite(M2A, HIGH); digitalWrite(M2B, LOW); delay(time); } void ADE(uint16_t time){ 
+
+digitalWrite(M1A, LOW); digitalWrite(M1B, HIGH); digitalWrite(M2A, LOW); digitalWrite(M2B, HIGH);
 
 delay(time);
 
@@ -42,6 +48,8 @@ digitalWrite(M2A, HIGH); digitalWrite(M2B, LOW);
 
 delay(time);
 
-} void STOP(uint16_t time){ digitalWrite(M1A, LOW); digitalWrite(M1B, LOW); digitalWrite(M2A, LOW); digitalWrite(M2B, LOW); delay(time);
+} void STOP(uint16_t time){ digitalWrite(M1A, LOW); digitalWrite(M1B, LOW); digitalWrite(M2A, LOW); digitalWrite(M2B, 
+
+LOW); delay(time);
 
 }
