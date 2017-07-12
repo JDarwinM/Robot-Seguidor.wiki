@@ -1,6 +1,8 @@
 #define M1A 19 //Motor 1A #define M1B 18 //Motor 1B #define M2A 17 //Motor 2A
 
-#define M2B 16 //Motor 2B #define PIN_PWM 11 //Modulacion por ancho de pulso – Emular salida analogica con salida digital #define VEL 100 //Velocidad #define S1 0 //IZQ #define S2 1 //DER #define UMBRAL 200 //Umbral de los sensores unsigned long timeserial; void setup (){ Serial.begin(9600); timeserial = millis(); pinMode(M1A, OUTPUT); pinMode(M1B, OUTPUT); pinMode(M2A, OUTPUT); pinMode(M2B, OUTPUT); STOP(10000); analogWrite(PIN_PWM, VEL); } void loop()
+#define M2B 16 //Motor 2B #define PIN_PWM 11 //Modulacion por ancho de pulso – Emular salida analogica con salida digital 
+
+#define VEL 100 //Velocidad #define S1 0 //IZQ #define S2 1 //DER #define UMBRAL 200 //Umbral de los sensores unsigned long timeserial; void setup (){ Serial.begin(9600); timeserial = millis(); pinMode(M1A, OUTPUT); pinMode(M1B, OUTPUT); pinMode(M2A, OUTPUT); pinMode(M2B, OUTPUT); STOP(10000); analogWrite(PIN_PWM, VEL); } void loop()
 
 {
 
